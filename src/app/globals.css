@@ -10,6 +10,8 @@
   --accent-mid: 260 85% 63%;
   --accent-end: 24 95% 62%; /* orange */
   --accent: 260 85% 63%;
+  --accent-soft: 260 85% 63%;
+  --secondary: 24 95% 62%;
   --border: 220 16% 18%;
   --muted: 220 18% 12%;
 }
@@ -34,7 +36,8 @@ body {
   color: hsl(var(--foreground));
 }
 
-.text-gradient {
+.text-gradient,
+.gradient-text {
   background: linear-gradient(90deg, hsl(var(--accent-start)), hsl(var(--accent-mid)) 50%, hsl(var(--accent-end)));
   -webkit-background-clip: text;
   background-clip: text;

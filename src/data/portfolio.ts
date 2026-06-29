@@ -1,10 +1,25 @@
 export const hero = {
   name: "Amit Kamble",
-  headline: "Amit Kamble — Building LLM, CV, and Agentic Systems.",
+  headlineLead: "Amit Kamble —",
+  headlineGradient: "Building LLM, CV, and Agentic Systems.",
   subheadline:
     "Computer Science student at IIITDM Kancheepuram focused on GenAI, Machine Learning, Computer Vision, and scalable AI systems.",
   badge: "AI Engineer",
   location: "Chennai, India"
+} as const;
+
+export const about = {
+  heading: "About Me",
+  eyebrow: "Who I Am",
+  paragraphs: [
+    "I'm Amit Anil Kamble, a pre-final year CS student specializing in AI at IIITDM Kancheepuram. I'm less interested in training models in isolation and more in shipping AI products that reason, retrieve, and act — owning the full lifecycle from data and model work to APIs, vector databases, and cloud deployment.",
+    "I'm a curious, production-focused learner, currently going deeper on multi-agent systems and production-grade GenAI architectures, and looking to contribute to teams building real-world AI."
+  ],
+  stats: [
+    { label: "Projects shipped", value: "7+" },
+    { label: "Hackathon finish", value: "Top 2" },
+    { label: "Focus areas", value: "GenAI · Agents · CV" }
+  ]
 } as const;
 
 export const links = {

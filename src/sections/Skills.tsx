@@ -30,9 +30,6 @@ export default function Skills() {
               <h3 className="font-heading text-2xl font-semibold text-foreground">
                 {group.title}
               </h3>
-              <p className="mt-2 text-sm text-foreground/60">
-                Practical tools and concepts used across the current portfolio.
-              </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 {group.items.map((skill) => (
                   <span

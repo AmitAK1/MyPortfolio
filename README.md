@@ -1,6 +1,17 @@
 # Amit Kamble - AI Engineer Portfolio
 
-A dark, electric-blue themed AI Engineer portfolio built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
+A dark, electric-blue themed AI Engineer portfolio built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
+
+> **Optional:** set `NEXT_PUBLIC_SITE_URL` in your Vercel project settings to your production domain (e.g. `https://your-domain.com`) so canonical URLs, Open Graph tags, `robots.txt`, and `sitemap.xml` use the right host. If unset, the site falls back to Vercel's auto-detected production URL.
+
+## Contact form
+
+The contact form supports [Formspree](https://formspree.io) (free tier) so messages are delivered without the visitor needing a mail client.
+
+1. Create a free Formspree form and copy its ID (the part after `/f/` in the endpoint, e.g. `xyzabcd`).
+2. Add an environment variable named `NEXT_PUBLIC_FORMSPREE_ID` with that ID — locally in `.env.local`, and in Vercel → Project → Settings → Environment Variables.
+
+If `NEXT_PUBLIC_FORMSPREE_ID` is not set, the form gracefully falls back to opening the visitor's email client via `mailto:`.
 
 ## Getting Started
 
@@ -33,10 +44,21 @@ Update links in `src/data/portfolio.ts` if you change filenames.
 
 ## Deployment (GitHub + Vercel)
 
-1. Create a GitHub repository and push this project to it (root of repo should be the project folder).
+Repository: https://github.com/AmitAK1/MyPortfolio
+
+1. Push this project to the repository (the `portfolio-app` folder contents should be at the repo root):
+
+	```
+	git init
+	git add .
+	git commit -m "Initial portfolio"
+	git branch -M main
+	git remote add origin https://github.com/AmitAK1/MyPortfolio.git
+	git push -u origin main
+	```
 
 2. Connect the repository to Vercel:
-	- Go to https://vercel.com, import the GitHub repo, and follow the prompts.
+	- Go to https://vercel.com, import the `AmitAK1/MyPortfolio` repo, and follow the prompts.
 	- Vercel will detect Next.js and use `npm run build` (you can override with `vercel.json`).
 
 3. Optional: CI via GitHub Actions

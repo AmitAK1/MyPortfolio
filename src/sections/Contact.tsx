@@ -23,16 +23,50 @@ function IconLocation() {
   );
 }
 
+type Status = "idle" | "sending" | "success" | "error";
+
+const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  function openMailto() {
     const subject = encodeURIComponent(`Message from ${name || "Website Visitor"}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+
+    // No Formspree configured → fall back to the visitor's mail client.
+    if (!formspreeId) {
+      openMailto();
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -93,21 +127,42 @@ export default function Contact() {
               <h4 className="mb-4 font-heading text-lg font-semibold">Send a Message</h4>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="mb-2 block text-sm text-foreground/70">Name</label>
-                  <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="Your full name" />
+                  <label htmlFor="contact-name" className="mb-2 block text-sm text-foreground/70">Name</label>
+                  <input id="contact-name" name="name" type="text" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="Your full name" />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm text-foreground/70">Email</label>
-                  <input value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="your.email@example.com" />
+                  <label htmlFor="contact-email" className="mb-2 block text-sm text-foreground/70">Email</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="your.email@example.com" />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm text-foreground/70">Message</label>
-                  <textarea value={message} onChange={(e) => setMessage(e.target.value)} className="h-36 w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="Tell me about your project or how we can work together..." />
+                  <label htmlFor="contact-message" className="mb-2 block text-sm text-foreground/70">Message</label>
+                  <textarea id="contact-message" name="message" required value={message} onChange={(e) => setMessage(e.target.value)} className="h-36 w-full rounded-md border border-border/60 bg-background/5 px-3 py-2 text-sm text-foreground/90 outline-none focus:ring-2 focus:ring-accent/40" placeholder="Tell me about your project or how we can work together..." />
                 </div>
 
-                <div className="flex items-center justify-end">
-                  <button type="submit" className="inline-flex items-center gap-3 rounded-md px-6 py-3 text-sm font-semibold text-background gradient-btn shadow-[0_14px_50px_rgba(99,102,241,0.18)] hover:-translate-y-0.5">
-                    <span>Send Message</span>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className={`text-sm ${
+                      status === "success"
+                        ? "text-emerald-400"
+                        : status === "error"
+                          ? "text-red-400"
+                          : "text-foreground/60"
+                    }`}
+                  >
+                    {status === "success"
+                      ? "Thanks! Your message has been sent."
+                      : status === "error"
+                        ? "Something went wrong. Please email me directly."
+                        : ""}
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="inline-flex items-center gap-3 rounded-md px-6 py-3 text-sm font-semibold text-background gradient-btn shadow-[0_14px_50px_rgba(99,102,241,0.18)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 2L11 13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/><path d="M22 2l-7 20 3-7 7-7-3-6z" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </button>
                 </div>

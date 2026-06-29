@@ -11,8 +11,6 @@ const fadeIn = {
 };
 
 export default function Hero() {
-  const [headlineStart, headlineEnd] = hero.headline.split("Building");
-
   return (
     <section className="relative min-h-[90vh] py-24">
       <Container className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
@@ -31,8 +29,8 @@ export default function Hero() {
             {hero.badge}
           </span>
           <h1 className="font-heading text-[48px] leading-[0.98] sm:text-[64px] md:text-[72px] lg:text-[80px] xl:text-[88px] font-extrabold tracking-tight">
-            <span className="block text-foreground">Amit Kamble —</span>
-            <span className="block gradient-text">Building LLM, CV, and Agentic Systems.</span>
+            <span className="block text-foreground">{hero.headlineLead}</span>
+            <span className="block gradient-text">{hero.headlineGradient}</span>
           </h1>
           <p className="max-w-xl text-base text-foreground/70 sm:text-lg">
             {hero.subheadline}

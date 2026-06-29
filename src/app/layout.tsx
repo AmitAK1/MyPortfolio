@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 
 const heading = Space_Grotesk({
@@ -14,10 +14,57 @@ const body = Manrope({
   display: "swap"
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
+const title = "Amit Kamble | AI Engineer";
+const description =
+  "AI Engineer building LLM, computer vision, and agentic systems with a focus on scalable AI infrastructure.";
+
 export const metadata: Metadata = {
-  title: "Amit Kamble | AI Engineer",
-  description:
-    "AI Engineer building LLM, computer vision, and agentic systems with a focus on scalable AI infrastructure."
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  keywords: [
+    "Amit Kamble",
+    "AI Engineer",
+    "Machine Learning",
+    "Computer Vision",
+    "LLM",
+    "Agentic Systems",
+    "IIITDM Kancheepuram"
+  ],
+  authors: [{ name: "Amit Kamble" }],
+  creator: "Amit Kamble",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title,
+    description,
+    siteName: "Amit Kamble",
+    images: [
+      {
+        url: "/assets/profile.png",
+        width: 360,
+        height: 360,
+        alt: "Amit Kamble"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/assets/profile.png"]
+  }
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0F1117"
 };
 
 export default function RootLayout({

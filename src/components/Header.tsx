@@ -1,7 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Container from "@/components/Container";
 import { links } from "@/data/portfolio";
 
 const navItems = [
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
@@ -10,6 +14,8 @@ const navItems = [
 ];
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur">
       <Container className="grid h-20 grid-cols-[1fr_auto_1fr] items-center">
@@ -72,8 +78,50 @@ export default function Header() {
           >
             Resume
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border/70 text-foreground/80 transition hover:border-accent hover:text-foreground md:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
+              {open ? (
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
         </div>
       </Container>
+
+      {open ? (
+        <nav id="mobile-nav" className="border-t border-border/60 bg-background/95 md:hidden">
+          <Container className="flex flex-col py-4">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-3 text-sm font-medium text-foreground/80 transition hover:bg-card hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={links.resume}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-md px-4 py-3 text-center text-sm font-semibold text-background gradient-btn"
+            >
+              Resume
+            </a>
+          </Container>
+        </nav>
+      ) : null}
     </header>
   );
 }

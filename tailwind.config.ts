@@ -10,6 +10,7 @@ const config: Config = {
         foreground: "hsl(var(--foreground))",
         accent: "hsl(var(--accent))",
         "accent-soft": "hsl(var(--accent-soft))",
+        secondary: "hsl(var(--secondary))",
         border: "hsl(var(--border))",
         muted: "hsl(var(--muted))"
       },
