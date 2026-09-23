@@ -12,11 +12,11 @@ export const about = {
   heading: "About Me",
   eyebrow: "Who I Am",
   paragraphs: [
-    "I'm Amit Anil Kamble, a pre-final year CS student specializing in AI at IIITDM Kancheepuram. I'm less interested in training models in isolation and more in shipping AI products that reason, retrieve, and act — owning the full lifecycle from data and model work to APIs, vector databases, and cloud deployment.",
+    "I'm Amit Anil Kamble, a final year CS student specializing in AI at IIITDM Kancheepuram. I'm less interested in training models in isolation and more in shipping AI products that reason, retrieve, and act — owning the full lifecycle from data and model work to APIs, vector databases, and cloud deployment.",
     "I'm a curious, production-focused learner, currently going deeper on multi-agent systems and production-grade GenAI architectures, and looking to contribute to teams building real-world AI."
   ],
   stats: [
-    { label: "Projects shipped", value: "7+" },
+    { label: "Projects shipped", value: "8+" },
     { label: "Hackathon finish", value: "Top 2" },
     { label: "Focus areas", value: "GenAI · Agents · CV" }
   ]
@@ -39,6 +39,28 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Darukaa AI Environmental Scientist",
+    summary:
+      "A scientifically grounded, multi-metric RAG application built for the Darukaa.Earth Biodiversity Intelligence Challenge with RRF hybrid retrieval and schema-enforced causal reasoning.",
+    tech: [
+      "Python",
+      "Streamlit",
+      "Google Gemini API",
+      "LanceDB",
+      "Pydantic",
+      "Tantivy (BM25)",
+      "Sentence-Transformers"
+    ],
+    highlights: [
+      "Deterministic Memory & Clarification Engine: Discrete Pydantic state tracking across multi-turn sessions with automatic intent-gating to halt LLM and ask follow-up questions if context is insufficient",
+      "Hybrid RAG with RRF: Combines dense vector embeddings (LanceDB) and full-text lexical search (BM25) over 2,961 indexed FAO/IPCC document chunks",
+      "Structured Causal Reasoning & Resilient Fallbacks: Rigid JSON output schema with directional impact metrics (📈/📉), exact page citations, and automatic multi-tier Gemini model fallback chain"
+    ],
+    github: "https://github.com/AmitAK1/darukaa-eco-scientist",
+    live: "https://darukaa-eco-scientist-assignment.streamlit.app/",
+    status: "GenAI / Applied AI Systems"
+  },
   {
     title: "SanitiSense AI",
     summary:
