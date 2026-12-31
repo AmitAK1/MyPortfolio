@@ -45,21 +45,12 @@ export const metadata: Metadata = {
     url: siteUrl,
     title,
     description,
-    siteName: "Amit Kamble",
-    images: [
-      {
-        url: "/assets/profile.png",
-        width: 360,
-        height: 360,
-        alt: "Amit Kamble"
-      }
-    ]
+    siteName: "Amit Kamble"
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description,
-    images: ["/assets/profile.png"]
+    description
   }
 };
 

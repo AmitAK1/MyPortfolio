@@ -89,7 +89,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm text-foreground/60">Email</p>
-                    <a className="block font-medium text-foreground/90" href={`mailto:${contact.email}`}>{contact.email}</a>
+                    <a className="block font-medium text-foreground/90 [overflow-wrap:anywhere]" href={`mailto:${contact.email}`}>{contact.email}</a>
                   </div>
                 </div>
 

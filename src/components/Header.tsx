@@ -6,6 +6,7 @@ import { links } from "@/data/portfolio";
 
 const navItems = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
@@ -24,7 +25,7 @@ export default function Header() {
             <span className="font-heading text-gradient">AK</span>
           </span>
         </div>
-        <nav className="hidden items-center justify-center gap-8 text-sm font-medium text-foreground/70 md:flex">
+        <nav className="hidden items-center justify-center gap-6 text-sm font-medium text-foreground/70 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -37,7 +38,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center justify-end gap-3">
+        <div className="col-start-3 flex items-center justify-end gap-3">
           <a
             href={links.github}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 text-foreground/70 transition hover:border-accent hover:text-foreground"
@@ -81,7 +82,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-border/70 text-foreground/80 transition hover:border-accent hover:text-foreground md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border/70 text-foreground/80 transition hover:border-accent hover:text-foreground lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -98,7 +99,7 @@ export default function Header() {
       </Container>
 
       {open ? (
-        <nav id="mobile-nav" className="border-t border-border/60 bg-background/95 md:hidden">
+        <nav id="mobile-nav" className="border-t border-border/60 bg-background/95 lg:hidden">
           <Container className="flex flex-col py-4">
             {navItems.map((item) => (
               <a

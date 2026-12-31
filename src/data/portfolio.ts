@@ -1,6 +1,6 @@
 export const hero = {
   name: "Amit Kamble",
-  headlineLead: "Amit Kamble —",
+  headlineLead: "Amit Kamble",
   headlineGradient: "Building LLM, CV, and Agentic Systems.",
   subheadline:
     "Computer Science student at IIITDM Kancheepuram focused on GenAI, Machine Learning, Computer Vision, and scalable AI systems.",
@@ -27,6 +27,35 @@ export const links = {
   linkedin: "https://linkedin.com/in/amit-kamble-b893b5214",
   resume: "/assets/amit-kamble-resume.pdf"
 } as const;
+
+export type Experience = {
+  role: string;
+  organization: string;
+  period: string;
+  highlights: readonly string[];
+};
+
+export const experience: Experience[] = [
+  {
+    role: "Software Engineering Intern",
+    organization: "Precepi · AI Search & Backend Engineering · Remote",
+    period: "Jun 2026 – Jul 2026",
+    highlights: [
+      "Designed and expanded replay-based evaluation pipelines using 40+ golden datasets to validate AI-search and retrieval quality across regional datasets and surface regressions before production releases.",
+      "Investigated and resolved RAG retrieval failures by tracing query behavior and filter logic, then validating fixes across hybrid full-text and vector-search workflows.",
+      "Contributed to AI-search backend infrastructure using Python, FastAPI, and PostgreSQL, developing replay-testing, search-evaluation, and deployment-validation workflows with GitHub Actions and Git."
+    ]
+  },
+  {
+    role: "AI Intern",
+    organization: "AICTE–Shell–Edunet",
+    period: "Jun 2025 – Jul 2025",
+    highlights: [
+      "Developed Scikit-Learn workflows for environmental data preprocessing, feature engineering, regression training, and evaluation.",
+      "Automated regression-model validation and comparison using cross-validation and performance metrics."
+    ]
+  }
+];
 
 export type Project = {
   title: string;
@@ -65,7 +94,7 @@ export const projects: Project[] = [
     title: "SanitiSense AI",
     summary:
       "A civic operating system for sanitation reporting, route optimization, and epidemic prevention.",
-    tech: ["React 18", "Next.js 14", "TypeScript", "AWS Lambda"],
+    tech: ["Next.js 14", "TypeScript", "Amazon Bedrock", "Rekognition", "RAG", "AWS Lambda"],
     highlights: [
       "Photo + voice reporting for low-literacy access",
       "95%+ spam detection accuracy",
@@ -74,6 +103,20 @@ export const projects: Project[] = [
     github: "https://github.com/AmitAK1/sanitisense-ai",
     live: "https://main.d18a1q87hofbl9.amplifyapp.com/",
     status: "AI for Bharat hackathon"
+  },
+  {
+    title: "Automated Bone Age Estimation",
+    summary:
+      "Deep learning model for pediatric bone age estimation with explainable AI visualizations.",
+    tech: ["TensorFlow 2.x", "Xception", "OpenCV", "Grad-CAM"],
+    highlights: [
+      "Trained on 12,611 RSNA pediatric X-ray images",
+      "R² score: 0.9169 and MAE: 9.04 months",
+      "91.54% classification accuracy with Grad-CAM explainability"
+    ],
+    github:
+      "https://github.com/AmitAK1/Automated-Bone-Age-Estimation-using-Deep-Learning",
+    status: "Research project"
   },
   {
     title: "Neural Vulnerability Scanner",
@@ -142,20 +185,6 @@ export const projects: Project[] = [
     live:
       "https://water-quality-predictionaicte-shnhd9rzxyjkgakhyzgyah.streamlit.app/",
     status: "Live demo"
-  },
-  {
-    title: "Automated Bone Age Estimation",
-    summary:
-      "Deep learning model for pediatric bone age estimation with explainable AI visualizations.",
-    tech: ["TensorFlow 2.x", "Xception", "OpenCV", "Grad-CAM"],
-    highlights: [
-      "Trained on 12,611 RSNA pediatric X-ray images",
-      "R² score: 0.9169 and MAE: 9.04 months",
-      "91.54% classification accuracy with Grad-CAM explainability"
-    ],
-    github:
-      "https://github.com/AmitAK1/Automated-Bone-Age-Estimation-using-Deep-Learning",
-    status: "Research project"
   }
 ] as const;
 
@@ -180,31 +209,50 @@ export const skills: SkillGroup[] = [
       "Scikit-Learn",
       "CNNs",
       "Random Forest",
-      "RAG",
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "Statsmodels",
+      "OpenCV"
+    ]
+  },
+  {
+    title: "LLM & Search",
+    eyebrow: "Retrieval and agents",
+    items: [
       "LLMs",
+      "RAG",
+      "LangGraph",
+      "Embeddings",
+      "Semantic Search",
+      "Hybrid Retrieval",
+      "BM25",
+      "RRF",
+      "Search Evaluation",
       "Prompt Engineering"
     ]
   },
   {
     title: "Backend & Deployment",
     eyebrow: "APIs and delivery",
-    items: ["FastAPI", "REST APIs", "Node.js", "AWS Lambda", "Streamlit"]
+    items: ["FastAPI", "REST APIs", "Pydantic", "Node.js", "Docker", "GitHub Actions", "AWS Lambda", "Streamlit"]
   },
   {
     title: "Data, Cloud & Tools",
     eyebrow: "Working systems",
     items: [
       "SQL",
+      "PostgreSQL",
+      "pgvector",
+      "LanceDB",
       "Pinecone",
-      "Vector Databases",
       "Git",
       "GitHub",
       "AWS",
       "Amazon Bedrock",
+      "Amazon Rekognition",
       "AWS Amplify",
-      "LangGraph",
-      "Hugging Face",
-      "OpenCV"
+      "Hugging Face"
     ]
   },
   {

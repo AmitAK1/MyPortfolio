@@ -12,7 +12,7 @@ const fadeIn = {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[90vh] py-24">
+    <section className="relative py-16 lg:py-20">
       <Container className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div
           className="flex flex-col gap-6"
@@ -28,7 +28,7 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-accent" />
             {hero.badge}
           </span>
-          <h1 className="font-heading text-[48px] leading-[0.98] sm:text-[64px] md:text-[72px] lg:text-[80px] xl:text-[88px] font-extrabold tracking-tight">
+          <h1 className="font-heading text-[40px] leading-[1.05] sm:text-[56px] lg:text-[60px] xl:text-[64px] font-extrabold tracking-tight">
             <span className="block text-foreground">{hero.headlineLead}</span>
             <span className="block gradient-text">{hero.headlineGradient}</span>
           </h1>
@@ -74,7 +74,7 @@ export default function Hero() {
             <div className="relative flex items-center justify-center">
               <div className="gradient-ring rounded-full p-1">
                 <div className="rounded-full bg-card p-4">
-                  <div className="h-[320px] w-[320px] overflow-hidden rounded-full md:h-[360px] md:w-[360px]">
+                  <div className="aspect-square w-[min(320px,calc(100vw-7rem))] overflow-hidden rounded-full md:w-[360px]">
                     <Image
                       src="/assets/profile.png"
                       alt="Amit Kamble"

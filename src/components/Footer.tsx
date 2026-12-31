@@ -19,6 +19,9 @@ export default function Footer() {
                 <a href="#about" className="transition hover:text-foreground">About</a>
               </li>
               <li>
+                <a href="#experience" className="transition hover:text-foreground">Experience</a>
+              </li>
+              <li>
                 <a href="#projects" className="transition hover:text-foreground">Projects</a>
               </li>
               <li>
