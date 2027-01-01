@@ -12,7 +12,7 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Selected work"
           title="Projects"
-          description="Work across civic AI, computer vision, agentic systems, and applied ML."
+          description="One project from each area I work in: AI agents, cloud and civic AI, RAG and search, and medical computer vision."
         />
         <div className="grid gap-6 lg:grid-cols-2">
           {projects.map((project, index) => (

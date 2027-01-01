@@ -69,6 +69,35 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "AI Career Assistant",
+    summary:
+      "A WhatsApp-style AI agent, built for the Alumnx AI Labs FDE Talent Hunt, that answers knowledge-base questions with sources and matches resumes to live jobs through MCP.",
+    tech: ["Python", "FastAPI", "Gemini API", "MCP", "React", "TypeScript", "SQLite", "Docker"],
+    highlights: [
+      "Tool-calling agent that cites only the sections it actually retrieved",
+      "Hybrid search: embeddings and full-text search fused with RRF",
+      "Resume-to-job ranking with reasons and skill gaps, checked in code",
+      "Admin dashboard for feedback, sentiment, tokens, and cost"
+    ],
+    github: "https://github.com/AmitAK1/ai-career-assistant",
+    live: "https://my-career-assistant.duckdns.org",
+    status: "AI Agents"
+  },
+  {
+    title: "SanitiSense AI",
+    summary:
+      "A civic operating system for sanitation reporting, route optimization, and epidemic prevention.",
+    tech: ["Next.js 14", "TypeScript", "Amazon Bedrock", "Rekognition", "RAG", "AWS Lambda"],
+    highlights: [
+      "Photo + voice reporting for low-literacy access",
+      "95%+ spam detection accuracy",
+      "30% fuel savings and 40% labor efficiency improvement"
+    ],
+    github: "https://github.com/AmitAK1/sanitisense-ai",
+    live: "https://main.d18a1q87hofbl9.amplifyapp.com/",
+    status: "Cloud & Civic AI"
+  },
+  {
     title: "Darukaa AI Environmental Scientist",
     summary:
       "A scientifically grounded, multi-metric RAG application built for the Darukaa.Earth Biodiversity Intelligence Challenge with RRF hybrid retrieval and schema-enforced causal reasoning.",
@@ -88,21 +117,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/AmitAK1/darukaa-eco-scientist",
     live: "https://darukaa-eco-scientist-assignment.streamlit.app/",
-    status: "GenAI / Applied AI Systems"
-  },
-  {
-    title: "SanitiSense AI",
-    summary:
-      "A civic operating system for sanitation reporting, route optimization, and epidemic prevention.",
-    tech: ["Next.js 14", "TypeScript", "Amazon Bedrock", "Rekognition", "RAG", "AWS Lambda"],
-    highlights: [
-      "Photo + voice reporting for low-literacy access",
-      "95%+ spam detection accuracy",
-      "30% fuel savings and 40% labor efficiency improvement"
-    ],
-    github: "https://github.com/AmitAK1/sanitisense-ai",
-    live: "https://main.d18a1q87hofbl9.amplifyapp.com/",
-    status: "AI for Bharat hackathon"
+    status: "RAG & Search"
   },
   {
     title: "Automated Bone Age Estimation",
@@ -116,75 +131,7 @@ export const projects: Project[] = [
     ],
     github:
       "https://github.com/AmitAK1/Automated-Bone-Age-Estimation-using-Deep-Learning",
-    status: "Research project"
-  },
-  {
-    title: "Neural Vulnerability Scanner",
-    summary:
-      "A deep learning pipeline that detects C/C++ vulnerabilities with CodeBERT + LoRA and AST scoring.",
-    tech: ["Python 3.10+", "PyTorch", "CodeBERT", "LoRA"],
-    highlights: [
-      "Best F1 score: 74.32% on held-out test set",
-      "87.94% recall with tuned threshold",
-      "Covers 12+ CWE categories with AST ensemble scoring"
-    ],
-    github: "https://github.com/AmitAK1/Neural-Vulnerability-Scanner",
-    status: "Advanced security AI"
-  },
-  {
-    title: "Text-Guided Brain Tumor Segmentation",
-    summary:
-      "Multimodal medical AI research combining radiology text priors with MRI features for tumor segmentation.",
-    tech: ["Python", "PyTorch", "ResNet34", "DistilBERT"],
-    highlights: [
-      "Vision + language fusion pipeline",
-      "BraTS 2020 and TextBraTS datasets",
-      "Patient-level split with zero data leakage"
-    ],
-    github: "https://github.com/AmitAK1/Text-Guided-BraTS-Segmentation",
-    status: "Medical AI research"
-  },
-  {
-    title: "Missing Object Surveillance System",
-    summary:
-      "Real-time YOLOv8 + ByteTrack surveillance for ROI-based monitoring and intelligent alerts.",
-    tech: ["Python 3.8+", "YOLOv8", "ByteTrack", "CustomTkinter"],
-    highlights: [
-      "IIoT edge-node architecture",
-      "~9-10 FPS on YOLOv8 Nano",
-      "MQTT, SMTP, and OpenCV alert pipeline"
-    ],
-    github: "https://github.com/AmitAK1/missing-object-surveillance",
-    status: "Production-ready"
-  },
-  {
-    title: "Autonomous Research Agent",
-    summary:
-      "LangGraph-based autonomous research workflow for finance and market analysis with self-correction loops.",
-    tech: ["LangGraph", "Groq API", "Pinecone", "FastAPI"],
-    highlights: [
-      "Planner → Researcher → Reflector → Validator",
-      "Vector memory for context reuse",
-      "Automates CAGR and trend analysis"
-    ],
-    github: "https://github.com/AmitAK1/Research-Agent",
-    live: "https://research-agent-lumiq-ai.streamlit.app/",
-    status: "Live agent"
-  },
-  {
-    title: "Water Quality Prediction",
-    summary:
-      "A live AICTE internship project that predicts multiple water quality indicators from environmental inputs.",
-    tech: ["Python 3.12", "scikit-learn", "Streamlit", "Pandas"],
-    highlights: [
-      "Predicts 9 water quality parameters",
-      "Multi-target regression using RandomForest",
-      "Interactive Streamlit deployment"
-    ],
-    github: "https://github.com/AmitAK1/Water-Quality-Prediction_AICTE",
-    live:
-      "https://water-quality-predictionaicte-shnhd9rzxyjkgakhyzgyah.streamlit.app/",
-    status: "Live demo"
+    status: "Medical Computer Vision"
   }
 ] as const;
 
