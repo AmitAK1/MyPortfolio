@@ -86,12 +86,12 @@ export const projects: Project[] = [
   {
     title: "SanitiSense AI",
     summary:
-      "A civic operating system for sanitation reporting, route optimization, and epidemic prevention.",
-    tech: ["Next.js 14", "TypeScript", "Amazon Bedrock", "Rekognition", "RAG", "AWS Lambda"],
+      "A civic platform where residents report sanitation issues, AI classifies and prioritizes them, and workers receive cleanup tasks.",
+    tech: ["Next.js", "TypeScript", "Amazon Bedrock", "Rekognition", "RAG", "AWS Lambda"],
     highlights: [
       "Photo + voice reporting for low-literacy access",
-      "95%+ spam detection accuracy",
-      "30% fuel savings and 40% labor efficiency improvement"
+      "AI classifies issue type and severity, and rejects unrelated photos",
+      "RAG-based health-risk advisories for each ward"
     ],
     github: "https://github.com/AmitAK1/sanitisense-ai",
     live: "https://main.d18a1q87hofbl9.amplifyapp.com/",
