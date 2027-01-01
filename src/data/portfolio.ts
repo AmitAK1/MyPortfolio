@@ -41,7 +41,7 @@ export const experience: Experience[] = [
     organization: "Precepi · AI Search & Backend Engineering · Remote",
     period: "Jun 2026 – Jul 2026",
     highlights: [
-      "Designed and expanded replay-based evaluation pipelines using 40+ golden datasets to validate AI-search and retrieval quality across regional datasets and surface regressions before production releases.",
+      "Designed and expanded replay-based evaluation pipelines using 40+ golden baselines to validate AI-search and retrieval quality across regional datasets and surface regressions before production releases.",
       "Investigated and resolved RAG retrieval failures by tracing query behavior and filter logic, then validating fixes across hybrid full-text and vector-search workflows.",
       "Contributed to AI-search backend infrastructure using Python, FastAPI, and PostgreSQL, developing replay-testing, search-evaluation, and deployment-validation workflows with GitHub Actions and Git."
     ]
@@ -52,7 +52,7 @@ export const experience: Experience[] = [
     period: "Jun 2025 – Jul 2025",
     highlights: [
       "Developed Scikit-Learn workflows for environmental data preprocessing, feature engineering, regression training, and evaluation.",
-      "Automated regression-model validation and comparison using cross-validation and performance metrics."
+      "Evaluated a multi-output Random Forest model using R² and MSE, and deployed it as a Streamlit app."
     ]
   }
 ];
